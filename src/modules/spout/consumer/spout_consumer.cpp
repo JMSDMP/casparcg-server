@@ -16,6 +16,8 @@
 #include <algorithm>
 #include <iterator>
 
+#include <boost/property_tree/ptree.hpp>
+
 // For Context Creation
 #include <windows.h>
 #include <gl/GL.h>
@@ -204,6 +206,16 @@ spl::shared_ptr<core::frame_consumer> create_spout_consumer(
         name = params[1];
     }
 
+    return spl::make_shared<spout_consumer_impl>(name);
+}
+
+spl::shared_ptr<core::frame_consumer>
+create_preconfigured_spout_consumer(const boost::property_tree::wptree&                      ptree,
+                                     const core::video_format_repository&                     format_repository,
+                                     const std::vector<spl::shared_ptr<core::video_channel>>& channels,
+                                     const core::channel_info&                                channel_info)
+{
+    auto name = ptree.get<std::wstring>(L"name", L"CasparCG Spout");
     return spl::make_shared<spout_consumer_impl>(name);
 }
 
