@@ -2,7 +2,7 @@ cmake_minimum_required(VERSION 3.28)
 project(spout)
 
 if(NOT DEFINED SPOUT_SDK_DIR)
-    set(SPOUT_SDK_DIR "D:/Github/Spout2/SPOUTSDK")
+    set(SPOUT_SDK_DIR "C:/Spout2/SPOUTSDK")
 endif()
 
 set(SOURCES
@@ -34,11 +34,11 @@ casparcg_add_module_project(spout
 target_include_directories(spout PRIVATE
     ${SPOUT_SDK_DIR}
     ${SPOUT_SDK_DIR}/SpoutGL
-    "D:/Github/CasparCG/server/build/ffmpeg-lib-prefix/src/ffmpeg-lib/include"
+    ${FFMPEG_INCLUDE_PATH}
 )
 
 target_link_directories(spout PRIVATE
-    "D:/Github/CasparCG/server/build/ffmpeg-lib-prefix/src/ffmpeg-lib/lib"
+    ${FFMPEG_LIBRARIES}
 )
 
 target_link_libraries(spout PRIVATE
